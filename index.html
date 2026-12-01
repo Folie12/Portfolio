@@ -597,6 +597,7 @@
   }
   .block__body { margin-top: 10px; }
   .block__body p { font-size: 14.8px; line-height: 1.82; color: var(--ink-soft); text-wrap: pretty; }
+  .block__body p + p { margin-top: 10px; }
   .points { display: flex; flex-direction: column; gap: 10px; }
   .points li { position: relative; padding-left: 17px; font-size: 14.4px; line-height: 1.76; color: var(--ink-soft); }
   .points li::before {
@@ -1086,13 +1087,13 @@
         </div>
         <div class="stat">
           <div class="stat__value">2만<small>곡</small></div>
-          <div class="stat__label">음원 QC · 단독 PM 0→1 런칭 2회</div>
+          <div class="stat__label">음원 QC · 저작권 전수 검수</div>
           <div class="stat__src">게티이미지코리아</div>
         </div>
         <div class="stat">
-          <div class="stat__value">2<small>회</small></div>
-          <div class="stat__label">YouTube Content ID 도입</div>
-          <div class="stat__src">뮤직플랫 · 게티이미지코리아</div>
+          <div class="stat__value">8년<small>+</small></div>
+          <div class="stat__label">서비스기획 · PM 커리어</div>
+          <div class="stat__src">실무 6년 6개월 · 창업 1년 7개월</div>
         </div>
       </div>
 
@@ -1162,38 +1163,41 @@
               </div>
               <div class="detail__chips"><span class="kchip">서비스기획 · AI PM</span><span class="kchip">음악 · 라이선스 BM</span></div>
               <figure class="shot">
-                <a class="shot__frame" href="https://www.gettyimagesbank.com/music?q" target="_blank" rel="noopener noreferrer" aria-label="게티이미지뱅크 음원 서비스 실제 화면 — 원문 서비스를 새 창에서 열기">
+                <a class="shot__frame" href="https://www.gettyimagesbank.com/music" target="_blank" rel="noopener noreferrer" aria-label="게티이미지뱅크 음원 서비스 실제 화면 — 원문 서비스를 새 창에서 열기">
                   <img data-shot="p1" alt="게티이미지뱅크 음원 카테고리의 실제 서비스 화면 (앨범 목록과 검색)" width="960" height="600" decoding="async">
                   <span class="shot__tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>원문 서비스 열기</span>
                 </a>
-                <figcaption class="shot__cap"><b>실제 서비스 화면</b> · 게티이미지뱅크 음원 카테고리. 앨범 단위 목록과 검색, 카테고리 진입이 한 화면에 놓여 있습니다. 2026.12 캡처 — <a href="https://www.gettyimagesbank.com/music?q" target="_blank" rel="noopener noreferrer">gettyimagesbank.com/music</a></figcaption>
+                <figcaption class="shot__cap"><b>실제 서비스 화면</b> · 게티이미지뱅크 음원 카테고리. 앨범 단위 목록과 검색, 카테고리 진입이 한 화면에 놓여 있습니다. 2026.12 캡처 — <a href="https://www.gettyimagesbank.com/music" target="_blank" rel="noopener noreferrer">gettyimagesbank.com/music</a></figcaption>
               </figure>
               <div class="detail__body">
                 <div class="block">
                   <div class="block__label">① 문제 · 맥락</div>
                   <div class="block__body">
-                    <p>스톡 이미지·영상 플랫폼이었던 곳에 음원이라는 카테고리가 아예 없었습니다. 음원은 라이선스 구조가 이미지와 완전히 달라서(사용 매체·기간·범위별 요율) 기존 상품 체계를 그대로 쓸 수 없었고, 검색도 “무엇인지”가 아니라 “어떤 분위기인지”로 찾는 방식이라 기존 검색 로직을 이식할 수 없었습니다.</p>
+                    <p>이미지와 영상, 즉 ‘보이는 것’을 파는 스톡 플랫폼에 시각화가 어려운 음원을 얹어야 했습니다. 이미지·영상을 찾던 동선을 깨지 않으면서, 성격이 다른 콘텐츠를 위화감 없이 경험하게 하는 것이 첫 번째 문제였습니다.</p>
+                    <p>탐색 방식도 달랐습니다. 제목만으로 걸러낼 수 없는 곡들이 있고, 이용자는 곡을 ‘아는’ 것이 아니라 ‘찾는’ 경우가 대부분이라 기존 텍스트 검색 로직으로는 원하는 곡에 닿기 어려웠습니다. 음원은 라이선스 구조도 이미지와 달라서(사용 매체·기간·범위별 요율) 기존 상품 체계를 그대로 쓸 수 없었습니다.</p>
                   </div>
                 </div>
                 <div class="block">
-                  <div class="block__label">② 기획 · 실행 판단</div>
+                  <div class="block__label">② 전략적 판단 &amp; UX 설계</div>
                   <div class="block__body">
+                    <p>무엇을 만들지보다 먼저, 이 서비스를 무엇으로 포지셔닝하고 어디를 기준으로 설계할지부터 정했습니다.</p>
                     <ul class="points">
-                      <li><strong>약 20,000곡 음원 QC 및 저작권 검수</strong> — 권리 관계가 확인된 곡만 서비스에 올리는 것을 기준으로 잡고 전수 검수</li>
-                      <li>메타데이터 체계, 검색 로직 및 유사 음원 추천 로직 설계</li>
-                      <li>플레이어·음원 파형·워터마크 UX/UI 기획 — 미리듣기 경험과 권리 보호를 같이 가져가는 방향</li>
-                      <li>음원 라이선스 정책 및 가격 BM 책정, 상품 구성 최적화</li>
-                      <li>YouTube Content ID 및 저작권 관리 시스템 도입 총괄</li>
-                      <li>관련 부서 협업 및 서비스 출시 총괄</li>
+                      <li><strong>BM — 단독 상품이 아니라 결합·부가 서비스로.</strong> 음원 단독 시장은 규모가 작아 높은 가격의 BM이 성립하지 않는다고 봤습니다. 경쟁사와 시장 현황을 놓고 내린 판단이었고, 스카우트로 합류한 직후 대표에게도 “음원은 부가·결합 서비스 개념으로 접근해야 한다”고 먼저 제안했습니다. 그 전제 위에서 기존 스톡 상품에 붙는 가격·상품 구조로 최적화했습니다.</li>
+                      <li><strong>라이선스 — 유튜브에서 편하게 쓸 수 있게.</strong> 셀바이뮤직에서 겪어 본 기준은 하나였습니다. 고객이 유튜브에서 편하게 쓸 수 있게(싱크) 해 주는 것. 그래서 라이선스 정책도 유튜브 싱크와 Content ID 대응 편의성을 최우선 기준으로 잡았습니다.</li>
+                      <li><strong>탐색 UX — 파형(Waveform) 시각화.</strong> 음원을 듣지 않고도 구간을 빠르게 훑을 수 있게 플레이어에 파형을 반드시 붙였습니다. 소리로만 판단해야 했던 콘텐츠를 시각적으로 탐색하게 만드는 장치였습니다.</li>
+                      <li><strong>구매 UX — 지속형(Persistent) 플레이어.</strong> 페이지를 옮겨도 재생이 끊기지 않고 따라다니게 했습니다. 듣던 곡이 마음에 들면 그 위치에서 바로 구매로 이어지게 하기 위해서였습니다.</li>
+                      <li><strong>검색 UX — 세분화된 메타데이터와 필터.</strong> 제목 검색의 한계를 메우기 위해 메타데이터를 세분화해 두고, 필터로 좁혀 들어가는 탐색을 유도했습니다. 검색 로직과 유사 음원 추천도 같은 기준 위에서 설계했습니다.</li>
+                      <li><strong>저작권 전수 검수.</strong> 약 20,000곡을 권리 관계가 확인된 곡만 올린다는 기준으로 전수 QC·저작권 검수했습니다.</li>
                     </ul>
                   </div>
                 </div>
                 <div class="block">
-                  <div class="block__label">③ 결과 &amp; 링크</div>
+                  <div class="block__label">③ 결과 &amp; 회고</div>
                   <div class="block__body">
-                    <p>2022.02 서비스 오픈. 이후 2024.01 1차 리뉴얼(카테고리 재분류·음원 한글화·검색 고도화) 완료. 같은 구조를 Enterprise 플랫폼까지 확장 적용.</p>
+                    <p>2022.02 서비스 오픈. 2024.01 카테고리 재분류·음원 한글화·검색 고도화를 담은 1차 리뉴얼을 마쳤고, 같은 구조를 Enterprise 플랫폼까지 확장했습니다.</p>
+                    <p>회고는 솔직합니다. 음원은 메인 사업이 아니었고 시장도 작았으며, 음원 퀄리티도 만족할 만한 수준은 아니었습니다. 시작할 때 예상했던 한계가 그대로 남은 결과였습니다. 그 안에서 가장 기억에 남는 건 까르띠에(Cartier) 오프라인 팝업 행사입니다. 선곡을 지원하며 조금씩 도움을 주는 과정을 거쳤고, 결국 음원이 실제 팝업 현장에서 사용됐습니다. 메인 사업에 비하면 작은 성과지만, 스톡 플랫폼의 부가 서비스로도 음원이 현장에서 쓰일 수 있다는 레퍼런스는 남겼습니다.</p>
                     <div class="links links--spaced">
-                      <a class="link" href="https://www.gettyimagesbank.com/music?q" target="_blank" rel="noopener noreferrer">
+                      <a class="link" href="https://www.gettyimagesbank.com/music" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
                         Getty Images Bank Music <span class="link__host">gettyimagesbank.com</span>
                       </a>
