@@ -846,14 +846,75 @@
   .disc__head b { font-size: 12px; font-weight: 750; letter-spacing: 0.02em; }
   .disc__head span { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--muted); }
   .disc__row {
-    display: grid; grid-template-columns: 78px minmax(0, 1fr) 42px;
+    display: grid; grid-template-columns: 74px minmax(0, 1fr) auto 15px;
     gap: 10px; align-items: center;
-    padding: 12px 20px;
-    border-bottom: 1px solid var(--line);
-    transition: background-color .2s ease;
+    width: 100%; padding: 12px 20px;
+    border: 0; border-bottom: 1px solid var(--line);
+    background: none; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s ease, border-color .2s ease;
   }
-  .disc__row:last-child { border-bottom: 0; }
+  .disc__item:last-child .disc__row { border-bottom: 0; }
   .disc__row:hover { background: var(--accent-soft); }
+  .disc__row:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .disc__row[aria-expanded="true"] { background: var(--accent-soft); border-bottom-color: transparent; }
+  .disc__chev {
+    display: inline-flex; align-items: center; justify-content: flex-end;
+    color: var(--muted); transition: color .2s ease;
+  }
+  .disc__chev svg { width: 13px; height: 13px; transition: transform .32s var(--ease); }
+  .disc__row:hover .disc__chev,
+  .disc__row[aria-expanded="true"] .disc__chev { color: var(--accent); }
+  .disc__row[aria-expanded="true"] .disc__chev svg { transform: rotate(180deg); }
+
+  .disc__item { display: block; }
+  .disc__panel { overflow: hidden; background: var(--surface-2); }
+  .js .disc__panel {
+    max-height: 0; visibility: hidden;
+    transition: max-height .34s var(--ease), visibility 0s linear .34s;
+  }
+  .js .disc__item.is-open .disc__panel {
+    visibility: visible;
+    transition: max-height .34s var(--ease);
+  }
+  html:not(.js) .disc__chev { display: none; }
+  .disc__panelInner { padding: 13px 20px 16px; border-bottom: 1px solid var(--line); }
+  .disc__item:last-child .disc__panelInner { border-bottom: 0; }
+  .disc__label {
+    font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .disc__tracks { display: grid; gap: 3px; margin-top: 7px; }
+  .disc__track {
+    display: flex; align-items: baseline; gap: 8px;
+    font-size: 12.4px; line-height: 1.5; color: var(--ink-soft);
+  }
+  .disc__no { flex: none; width: 15px; font-family: var(--mono); font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .disc__trackName { min-width: 0; overflow-wrap: anywhere; }
+  .disc__track b.disc__trackName { font-weight: 650; color: var(--ink); }
+  .disc__track--inst .disc__trackName { color: var(--muted); }
+  .disc__tag {
+    flex: none; margin-left: auto;
+    padding: 1px 5px; border-radius: 4px;
+    border: 1px solid var(--accent-line); background: var(--accent-soft);
+    font-family: var(--mono); font-size: 8px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .disc__meta {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 14px;
+    margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line-strong);
+  }
+  .disc__meta dt {
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .disc__meta dd { margin: 1px 0 0; font-size: 11.6px; line-height: 1.45; color: var(--ink-soft); }
+  .disc__credits {
+    margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--line-strong);
+    font-size: 11.4px; line-height: 1.55; color: var(--muted);
+  }
+  .disc__credits b { color: var(--ink-soft); font-weight: 650; }
+  .disc__intro { margin-top: 9px; font-size: 11.6px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
   .disc__date { font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .disc__title { font-size: 13.8px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.4; }
   .disc__title em {
@@ -1051,7 +1112,9 @@
     .kchip { font-size: 9.3px; padding: 2px 6px; }
     .facts { grid-template-columns: 1fr 1fr; }
     .facts > div { padding: 10px 11px; }
-    .disc__row { grid-template-columns: 66px minmax(0, 1fr) 36px; padding: 11px 16px; }
+    .disc__row { grid-template-columns: 62px minmax(0, 1fr) auto 14px; padding: 11px 16px; gap: 8px; }
+    .disc__panelInner { padding: 12px 16px 15px; }
+    .disc__meta { gap: 6px 12px; }
     .disc__title { font-size: 13.2px; }
     .disc__head { padding: 14px 16px 12px; }
     .disc__foot { padding: 12px 16px; }
@@ -1261,6 +1324,7 @@
     .contact__spec { display: none !important; }
     .folie { grid-template-columns: 0.85fr 1.15fr; }
     .disc__row { grid-template-columns: 62px minmax(0, 1fr) 40px; padding: 8px 12px; gap: 8px; }
+    .disc__chev { display: none; }
     .disc__title { font-size: 11.6px; }
     .disc__date { font-size: 9.5px; }
   }
@@ -1910,18 +1974,304 @@
           <div class="disc">
             <div class="disc__head"><b>Discography</b><span>12 singles · 2020.04 — 2026.05</span></div>
                         <ol class="disc__list">
-              <li class="disc__row"><span class="disc__date">2026.05.06</span><span class="disc__title">별로야<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2025.08.22</span><span class="disc__title">36.5℃<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2024.03.25</span><span class="disc__title">또 다시, 봄<em>1 TRACK</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2024.01.12</span><span class="disc__title">사라지지 않아<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.12.24</span><span class="disc__title">외로워<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.12.01</span><span class="disc__title">So I Wish<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.11.20</span><span class="disc__title">Love Light<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.10.30</span><span class="disc__title">상처약<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.07.02</span><span class="disc__title">배웅<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.06.17</span><span class="disc__title">Lean On Me<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.05.13</span><span class="disc__title">꿈만 같아요<em>2 TRACKS</em></span><span class="disc__type">SINGLE</span></li>
-              <li class="disc__row"><span class="disc__date">2020.04.09</span><span class="disc__title">마음이 맘처럼 되지 않는데 왜 마음인가요<em>1 TRACK</em></span><span class="disc__type disc__type--debut">DEBUT</span></li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-01" aria-expanded="false" aria-controls="disc-panel-01">
+                  <span class="disc__date">2026.05.06</span>
+                  <span class="disc__title">별로야<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-01" role="region" aria-labelledby="disc-btn-01">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">별로야</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">별로야(Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2026.05.06</dd></div>
+                      <div><dt>장르</dt><dd>인디음악, 록/메탈</dd></div>
+                      <div><dt>발매사</dt><dd>3.14</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b> · 보컬 · 믹싱 · 마스터링 · 아트워크 <b>Folie</b></p>
+                    <p class="disc__intro">“진짜 모든 게 참 별로야.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-02" aria-expanded="false" aria-controls="disc-panel-02">
+                  <span class="disc__date">2025.08.22</span>
+                  <span class="disc__title">36.5℃<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-02" role="region" aria-labelledby="disc-btn-02">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">36.5℃</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">36.5℃ (Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2025.08.22</dd></div>
+                      <div><dt>장르</dt><dd>댄스, 인디음악</dd></div>
+                      <div><dt>발매사</dt><dd>3.14</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b> · 보컬 · 믹싱 · 마스터링 · 아트워크 <b>Folie</b></p>
+                    <p class="disc__intro">“그보다 뜨거웠던 너의 체온 36.5℃.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-03" aria-expanded="false" aria-controls="disc-panel-03">
+                  <span class="disc__date">2024.03.25</span>
+                  <span class="disc__title">또 다시, 봄<em>1 TRACK</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-03" role="region" aria-labelledby="disc-btn-03">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">또 다시, 봄</b><span class="disc__tag">타이틀</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2024.03.25</dd></div>
+                      <div><dt>장르</dt><dd>발라드</dd></div>
+                      <div><dt>발매사</dt><dd>3.14</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b> · 보컬 · 믹싱 · 마스터링 · 아트워크 <b>Folie</b></p>
+                    <p class="disc__intro">“따뜻한 봄같은 사랑이 올 거에요.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-04" aria-expanded="false" aria-controls="disc-panel-04">
+                  <span class="disc__date">2024.01.12</span>
+                  <span class="disc__title">사라지지 않아<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-04" role="region" aria-labelledby="disc-btn-04">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">사라지지 않아</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">사라지지 않아 (Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2024.01.12</dd></div>
+                      <div><dt>장르</dt><dd>록/메탈, 인디음악</dd></div>
+                      <div><dt>발매사</dt><dd>3.14</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b> · 보컬 · 믹싱 · 마스터링 · 아트워크 <b>Folie</b></p>
+                    <p class="disc__intro">“네가 사라지지 않아. 너없이는 살아지지 않아.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-05" aria-expanded="false" aria-controls="disc-panel-05">
+                  <span class="disc__date">2020.12.24</span>
+                  <span class="disc__title">외로워<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-05" role="region" aria-labelledby="disc-btn-05">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">외로워</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">외로워 (Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.12.24</dd></div>
+                      <div><dt>장르</dt><dd>R&amp;B/Soul</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b></p>
+                    <p class="disc__intro">“외로워도 울면 안돼.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-06" aria-expanded="false" aria-controls="disc-panel-06">
+                  <span class="disc__date">2020.12.01</span>
+                  <span class="disc__title">So I Wish<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-06" role="region" aria-labelledby="disc-btn-06">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">So I Wish</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">So I Wish (Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.12.01</dd></div>
+                      <div><dt>장르</dt><dd>발라드</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b></p>
+                    <p class="disc__intro">“I’m nothing to you. So I just wish you a merry Christmas.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-07" aria-expanded="false" aria-controls="disc-panel-07">
+                  <span class="disc__date">2020.11.20</span>
+                  <span class="disc__title">Love Light<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-07" role="region" aria-labelledby="disc-btn-07">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">Love Light</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">Love Light (Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.11.20</dd></div>
+                      <div><dt>장르</dt><dd>발라드</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b></p>
+                    <p class="disc__intro">“There is a Love Light that never goes out.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-08" aria-expanded="false" aria-controls="disc-panel-08">
+                  <span class="disc__date">2020.10.30</span>
+                  <span class="disc__title">상처약<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-08" role="region" aria-labelledby="disc-btn-08">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">상처약</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">상처약 (Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.10.30</dd></div>
+                      <div><dt>장르</dt><dd>발라드</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b></p>
+                    <p class="disc__intro">“마음을 치료하는 약은 없을까요?”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-09" aria-expanded="false" aria-controls="disc-panel-09">
+                  <span class="disc__date">2020.07.02</span>
+                  <span class="disc__title">배웅<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-09" role="region" aria-labelledby="disc-btn-09">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">배웅</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">배웅(Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.07.02</dd></div>
+                      <div><dt>장르</dt><dd>발라드</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b></p>
+                    <p class="disc__intro">“안녕? 그리고 안녕.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-10" aria-expanded="false" aria-controls="disc-panel-10">
+                  <span class="disc__date">2020.06.17</span>
+                  <span class="disc__title">Lean On Me<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-10" role="region" aria-labelledby="disc-btn-10">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">Lean On Me</b><span class="disc__tag">타이틀</span></li>
+                      <li class="disc__track disc__track--inst"><span class="disc__no">02</span><span class="disc__trackName">Lean On Me(Inst.)</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.06.17</dd></div>
+                      <div><dt>장르</dt><dd>R&amp;B/Soul</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b></p>
+                    <p class="disc__intro">“내게 기대. 기대해.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-11" aria-expanded="false" aria-controls="disc-panel-11">
+                  <span class="disc__date">2020.05.13</span>
+                  <span class="disc__title">꿈만 같아요<em>2 TRACKS</em></span>
+                  <span class="disc__type">SINGLE</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-11" role="region" aria-labelledby="disc-btn-11">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><span class="disc__trackName">고백</span></li>
+                      <li class="disc__track"><span class="disc__no">02</span><b class="disc__trackName">꿈만 같아요</b><span class="disc__tag">타이틀</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.05.13</dd></div>
+                      <div><dt>장르</dt><dd>발라드</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">작사 · 작곡 · 편곡 <b>Folie</b></p>
+                    <p class="disc__intro">“당신과 함께라면.”</p>
+                  </div>
+                </div>
+              </li>
+              <li class="disc__item">
+                <button class="disc__row" type="button" id="disc-btn-12" aria-expanded="false" aria-controls="disc-panel-12">
+                  <span class="disc__date">2020.04.09</span>
+                  <span class="disc__title">마음이 맘처럼 되지 않는데 왜 마음인가요<em>1 TRACK</em></span>
+                  <span class="disc__type disc__type--debut">DEBUT</span>
+                  <span class="disc__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg></span>
+                </button>
+                <div class="disc__panel" id="disc-panel-12" role="region" aria-labelledby="disc-btn-12">
+                  <div class="disc__panelInner">
+                    <p class="disc__label">수록곡</p>
+                    <ol class="disc__tracks">
+                      <li class="disc__track"><span class="disc__no">01</span><b class="disc__trackName">마음이 맘처럼 되지 않는데 왜 마음인가요</b><span class="disc__tag">타이틀</span></li>
+                    </ol>
+                    <dl class="disc__meta">
+                      <div><dt>발매일</dt><dd>2020.04.09</dd></div>
+                      <div><dt>장르</dt><dd>랩/힙합</dd></div>
+                      <div><dt>발매사</dt><dd>㈜뮤직플랫</dd></div>
+                      <div><dt>기획사</dt><dd>Folie Music</dd></div>
+                    </dl>
+                    <p class="disc__credits">Melon 곡 정보에 크레딧 표기 없음</p>
+                    <p class="disc__intro">“감정없는 로봇. 우주같은 공허함. 마음을 잃다.”</p>
+                  </div>
+                </div>
+              </li>
             </ol>
             <div class="disc__foot">
               <div class="links">
@@ -2399,6 +2749,45 @@
   /* ---------- print ---------- */
   var printBtn = document.getElementById('printBtn');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  /* ---------- discography accordion ---------- */
+  var discItems = Array.prototype.slice.call(document.querySelectorAll('.disc__item'));
+  discItems.forEach(function (item) {
+    var btn = item.querySelector('.disc__row');
+    var panel = item.querySelector('.disc__panel');
+    if (!btn || !panel) return;
+    panel.style.maxHeight = '0px';
+
+    function open(openNow) {
+      btn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+      item.classList.toggle('is-open', openNow);
+      if (openNow) {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      } else if (!reduceMotion) {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        void panel.offsetHeight;
+        panel.style.maxHeight = '0px';
+      } else {
+        panel.style.maxHeight = '0px';
+      }
+    }
+
+    btn.addEventListener('click', function () {
+      open(btn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.addEventListener('transitionend', function (e) {
+      if (e.target !== panel || e.propertyName !== 'max-height') return;
+      if (item.classList.contains('is-open')) panel.style.maxHeight = 'none';
+    });
+  });
+  window.addEventListener('resize', function () {
+    discItems.forEach(function (item) {
+      if (!item.classList.contains('is-open')) return;
+      var panel = item.querySelector('.disc__panel');
+      if (panel) panel.style.maxHeight = 'none';
+    });
+  });
 
   /* ---------- boot ---------- */
   function relayout() {
