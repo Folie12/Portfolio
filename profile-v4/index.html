@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>김지산 · 서비스기획 · PM (Project Manager) — Product Spec</title>
-<meta name="description" content="복잡한 비즈니스 문제를 구조로 풀고, AI와 화면으로 직접 구현하는 서비스기획·PM(Project Manager) 김지산의 포트폴리오입니다. 네 개의 실행 모듈과 네 건의 배포 레퍼런스로 정리한 프로덕트 스펙.">
+<meta name="description" content="복잡한 비즈니스 문제를 구조로 풀고, AI와 화면으로 직접 구현하는 서비스기획·PM(Project Manager) 김지산의 포트폴리오입니다. 네 개의 실행 모듈과 실제 프로젝트 및 아티스트 작품으로 정리한 프로덕트 스펙.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5a4a'/%3E%3Ctext x='32' y='44' font-family='-apple-system,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E9%87%91%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="김지산 · 서비스기획 · PM (Project Manager) 포트폴리오">
-<meta property="og:description" content="복잡한 비즈니스 문제를 구조로 풀고, AI와 화면으로 직접 구현하는 서비스기획·PM(Project Manager) 김지산. 네 개의 실행 모듈과 네 건의 배포 레퍼런스로 정리한 프로덕트 스펙.">
+<meta property="og:description" content="복잡한 비즈니스 문제를 구조로 풀고, AI와 화면으로 직접 구현하는 서비스기획·PM(Project Manager) 김지산. 네 개의 실행 모듈과 실제 프로젝트 및 아티스트 작품으로 정리한 프로덕트 스펙.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
@@ -1500,6 +1500,28 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
   .stepbtn{max-width:48%;min-width:0}
 }
 @media print{.card--artist .artist-card__art{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.card--artist .card__hit{padding:8px 0}.card--artist .card__lead{display:block!important}}
+/* V4.1: stable drawer position and narrow-screen controls */
+html.is-locked body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.drawer__body{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.drawer-layer.is-focused .drawer__body{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.detail--excerpt .focused-topic{margin:10px 0 8px;padding:0;border:0;font-size:clamp(1.3rem,3vw,1.75rem)}
+.detail--excerpt .pane{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.detail--excerpt .detail__eyebrow{overflow-wrap:anywhere;white-space:normal}
+@media screen and (max-width:760px){
+  .dtabs{flex-wrap:wrap;overflow:visible;gap:4px}
+  .dtab{white-space:normal;text-align:left;max-width:100%;flex:0 1 auto}
+  .modref{align-items:flex-start}
+  .modref__go{white-space:normal;flex-shrink:0;max-width:32%;text-align:right}
+  .disc__title em{white-space:normal}
+}
+@media screen and (max-width:360px){
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line)!important}
+  .stat:last-child{border-bottom:0!important}
+  .disc__panelInner{grid-template-columns:1fr}
+  .disc__art{max-width:120px}
+  .facts{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -2025,13 +2047,12 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
               </div>
 
               <div class="pane" data-pane="lead" hidden>
-                <p>뮤직플랫에서 기획·운영 팀장을 맡아 팀원과 함께 셀바이뮤직의 서비스 개편과 운영 업무를 수행했습니다.</p>
+                <p>뮤직플랫 기획·운영 팀장으로 셀바이뮤직의 전면 리뉴얼과 서비스 운영을 이끌었습니다.</p>
                 <ul class="points" style="margin-top:12px">
-                  <li><strong>서비스 개편 추진.</strong> 해시태그·메타데이터·검색 로직·카테고리·파형·플레이어 등 여러 기능을 아우르는 리뉴얼을 기획하고 팀원과 함께 진행했습니다.</li>
-                  <li><strong>기획 및 운영 병행.</strong> 서비스 리뉴얼과 함께 자사 음원 유통·발매, KOMCA 등록, 외부 CMS 대행사 협의 및 계약, 신규 거래처 제안을 담당했습니다.</li>
-                  <li><strong>팀 리딩 경험.</strong> 기획·운영 팀장으로서 개별 기능의 기획에 그치지 않고 팀원과 업무를 추진했습니다.</li>
+                  <li><strong>프로젝트 추진.</strong> 탐색부터 음원 재생까지 이어지는 서비스 개편을 기획하고 팀 단위로 실행했습니다.</li>
+                  <li><strong>팀 운영.</strong> 서비스 개편과 기존 운영 업무를 병행하며 팀원과 협업했습니다.</li>
+                  <li><strong>대외 협업.</strong> 외부 파트너 및 기업 고객과의 협의를 통해 기획·운영 과제를 추진했습니다.</li>
                 </ul>
-                <p>이 프로젝트에서의 리딩 경험은 서비스 개편과 운영을 함께 수행한 팀장 경험입니다. CID 정책의 세부 판단은 별도 탭에서 확인할 수 있습니다.</p>
               </div>
               <figure class="shot">
                 <a class="shot__frame" href="https://sellbuymusic.com/" target="_blank" rel="noopener noreferrer" aria-label="셀바이뮤직 실제 화면 — 새 창에서 열기">
@@ -2623,6 +2644,7 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
   var focusedCaseTab = null;
   var resetEpoch = 0;
   var savedPageY = 0;
+  var savedBodyTop = '';
   var closeTimer = null;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -2644,6 +2666,7 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
   function resetDrawerScroll() {
     var epoch = ++resetEpoch;
     dBody.scrollTop = 0;
+    dBody.scrollLeft = 0;
     requestAnimationFrame(function () {
       if (epoch !== resetEpoch) return;
       dBody.scrollTop = 0;
@@ -2670,18 +2693,23 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
           return el.getAttribute('data-pane') === focusedCaseTab;
         })[0];
         if (matchingPane) {
-          var topic = document.createElement('h4');
-          topic.className = 'focused-topic';
-          topic.textContent = matchingTab ? matchingTab.textContent.replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, '') : '관련 역량';
-          var tabs = detail.querySelector('.dtabs');
-          if (tabs) tabs.replaceWith(topic);
-          Array.prototype.forEach.call(detail.querySelectorAll('.pane'), function (el) {
-            if (el !== matchingPane) el.remove();
-            else el.hidden = false;
-          });
-          if (focusedCaseTab === 'lead') {
-            Array.prototype.forEach.call(detail.querySelectorAll('.shot, .detail__chips, .facts'), function (el) { el.remove(); });
-          }
+          // Module references display only the relevant case excerpt.
+          var topic = matchingTab ? matchingTab.textContent.replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, '') : '관련 역량';
+          var excerpt = document.createElement('article');
+          excerpt.className = 'detail detail--excerpt';
+          var eyebrow = document.createElement('p');
+          eyebrow.className = 'detail__eyebrow';
+          eyebrow.textContent = cardTitle(card);
+          excerpt.appendChild(eyebrow);
+          var heading = document.createElement('h3');
+          heading.className = 'detail__title focused-topic';
+          heading.textContent = topic;
+          excerpt.appendChild(heading);
+          var meta = detail.querySelector('.detail__meta');
+          if (meta) excerpt.appendChild(meta.cloneNode(true));
+          matchingPane.hidden = false;
+          excerpt.appendChild(matchingPane);
+          detail = excerpt;
         }
       }
       dBody.appendChild(detail);
@@ -2696,7 +2724,7 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
     index = i;
     dBody.classList.remove('swap');
     void dBody.offsetWidth;
-    dBody.classList.add('swap');
+    if (!focusedCaseTab) dBody.classList.add('swap');
   }
 
   function openDrawer(card, tab) {
@@ -2707,7 +2735,9 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
     var i = order.indexOf(card);
     if (i < 0) return;
     lastFocus = document.activeElement;
-    savedPageY = window.scrollY || 0;
+    savedPageY = window.scrollY || window.pageYOffset || 0;
+    savedBodyTop = document.body.style.top;
+    document.body.style.top = '-' + savedPageY + 'px';
     layer.hidden = false;
     layer.classList.toggle('is-focused', !!focusedCaseTab);
     root.classList.add('is-locked');
@@ -2730,6 +2760,7 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
     drawerOpen = false;
     layer.classList.remove('is-open');
     root.classList.remove('is-locked');
+    document.body.style.top = savedBodyTop;
     inertTargets.forEach(function (el) { el.inert = false; });
     ++resetEpoch;
     closeTimer = window.setTimeout(function () {
@@ -2745,7 +2776,7 @@ html:not(.js) .modpane[hidden],html:not(.js) .card__detail,html:not(.js) .pane[h
     if (lastFocus && document.contains(lastFocus) && typeof lastFocus.focus === 'function') {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
-    window.scrollTo({top:savedPageY,behavior:'instant'});
+    window.scrollTo(0, savedPageY);
   }
 
   cards.forEach(function (card) {
